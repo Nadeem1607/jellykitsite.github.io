@@ -1,5 +1,5 @@
 {
-  "name": "jellykit-site",
+  "name": "toolbox-desktop",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,16 @@
     "stage:pdfjs": "node scripts/stage-pdfjs-assets.mjs",
     "stage:tex": "node scripts/stage-tex-assets.mjs",
     "build:web": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=web vite build && node scripts/prerender-shells.mjs",
+    "build:desktop": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=web vite build",
     "build:ext": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=ext vite build",
     "package:ext": "npm run build:ext && node scripts/build-ext-zip.mjs",
     "check:progress": "node scripts/check-progress.mjs",
     "check:i18n": "node scripts/generate-i18n-check.mjs",
     "verify:milestone": "node scripts/verify-milestone.mjs",
+    "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
-    "test:e2e": "HTTP_PROXY= HTTPS_PROXY= http_proxy= https_proxy= NO_PROXY=127.0.0.1,localhost playwright test"
+    "test:e2e": "HTTP_PROXY= HTTPS_PROXY= http_proxy= https_proxy= NO_PROXY=127.0.0.1,localhost playwright test",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "latest",
@@ -23,6 +26,7 @@
     "@fontsource-variable/space-grotesk": "latest",
     "@pdfsmaller/pdf-encrypt-lite": "latest",
     "@siglum/engine": "latest",
+    "@tauri-apps/api": "^2.13.0",
     "dompurify": "latest",
     "exceljs": "4.4.0",
     "exifr": "latest",
@@ -51,6 +55,7 @@
   "devDependencies": {
     "@playwright/test": "1.56.1",
     "@tailwindcss/vite": "latest",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/diff": "latest",
     "@types/dompurify": "latest",
     "@types/js-yaml": "latest",

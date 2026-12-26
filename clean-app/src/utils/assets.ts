@@ -11,6 +11,13 @@ export function isExtensionRuntime(): boolean {
   return Boolean(getChromeRuntime()?.id);
 }
 
+export function isTauriRuntime(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ === 'object'
+  );
+}
+
 export function resolveAssetUrl(assetPath: string): string {
   const clean = assetPath.replace(/^\/+/, '');
   const runtime = getChromeRuntime();

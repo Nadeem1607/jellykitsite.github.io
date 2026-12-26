@@ -14,7 +14,7 @@ import {
   ensureAllBatchesRegistered,
   getToolBySlug
 } from './tools/registry';
-import { isExtensionRuntime } from './utils/assets';
+import { isExtensionRuntime, isTauriRuntime } from './utils/assets';
 import { buildHref, buildRoutePath, parseRoutePath } from './utils/router';
 import { AppLayout } from './components/layout/AppLayout';
 import { CommandPaletteDialog } from './components/modals/CommandPaletteDialog';
@@ -34,7 +34,8 @@ import { ToolShell, ToolTopBarHeader } from './components/shell/ToolShell';
 function useHashMode(): boolean {
   return (
     (typeof __BUILD_TARGET__ !== 'undefined' && __BUILD_TARGET__ === 'ext') ||
-    isExtensionRuntime()
+    isExtensionRuntime() ||
+    isTauriRuntime()
   );
 }
 
